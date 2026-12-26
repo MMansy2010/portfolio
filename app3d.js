@@ -456,6 +456,63 @@
   }
 
 
+  // --- 4B. CERTIFICATIONS FILTER & SHOW MORE SYSTEM ---
+  function initCertFilters() {
+    const certBtns = document.querySelectorAll('.cert-filter-btn');
+    const certCards = Array.from(document.querySelectorAll('.cert-card'));
+    const toggleBtn = document.getElementById('cert-toggle-btn');
+
+    if (!certCards.length) return;
+
+    const INITIAL_VISIBLE = 6;
+    let activeCategory = 'all';
+    let showAll = false;
+
+    function applyCertVisibility() {
+      const matching = certCards.filter((card) => {
+        const cats = card.getAttribute('data-cert-category') || '';
+        return activeCategory === 'all' || cats.split(/\s+/).includes(activeCategory);
+      });
+
+      certCards.forEach((card) => card.classList.add('cert-hidden'));
+
+      const limit = (activeCategory === 'all' && !showAll) ? INITIAL_VISIBLE : matching.length;
+      matching.slice(0, limit).forEach((card) => card.classList.remove('cert-hidden'));
+
+      if (toggleBtn) {
+        if (activeCategory === 'all' && matching.length > INITIAL_VISIBLE) {
+          toggleBtn.parentElement.style.display = 'flex';
+          toggleBtn.textContent = showAll
+            ? 'Show Fewer Certifications ↑'
+            : `Show All Certifications (${matching.length}) ↓`;
+        } else {
+          toggleBtn.parentElement.style.display = 'none';
+        }
+      }
+    }
+
+    certBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        playTone(520, 'sine', 0.06);
+        certBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.getAttribute('data-cert-filter') || 'all';
+        applyCertVisibility();
+      });
+    });
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        playTone(620, 'sine', 0.08);
+        showAll = !showAll;
+        applyCertVisibility();
+      });
+    }
+
+    applyCertVisibility();
+  }
+
+
   // --- 5. LIVE PREVIEW MODAL MANAGER ---
   function initModal() {
     const modal = document.getElementById('preview-modal');
@@ -529,6 +586,7 @@
     initAudio();
     init3DTilt();
     initFilters();
+    initCertFilters();
     initModal();
     initScrollReveals();
   });

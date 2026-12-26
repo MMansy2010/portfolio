@@ -1167,3 +1167,35 @@ footer {
     font-size: 2.8rem;
   }
 }
+
+/* Certifications Filter & Show More */
+.cert-filter-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.cert-filter-btn:hover,
+.cert-filter-btn.active {
+  color: var(--text-main);
+  background: rgba(0, 243, 255, 0.12);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.25);
+}
+
+.cert-card.cert-hidden {
+  display: none;
+}
+
+.cert-show-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.25rem;
+}
