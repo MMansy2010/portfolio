@@ -394,10 +394,11 @@
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
 
-        const rotateX = (centerY - y) / 10;
-        const rotateY = (x - centerX) / 10;
+        const maxTilt = card.classList.contains('featured-hardware-card') ? 2.5 : 5;
+        const rotateX = ((centerY - y) / centerY) * maxTilt;
+        const rotateY = ((x - centerX) / centerX) * maxTilt;
 
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`;
 
         // Reflective glare element update
         const glare = card.querySelector('.card-glare');
@@ -569,10 +570,11 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('active');
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
     );
 
     reveals.forEach((r) => observer.observe(r));
